@@ -1,0 +1,203 @@
+Recommended demo project
+Nordic Power Market Forecasting & Trading Insight Dashboard
+
+Build a data-science project that forecasts short-term Nordic power prices for NO2 and NO5, explains the key weather and market drivers behind the forecast, and translates the output into practical decision support for market operations, trading, and hydropower portfolio risk.
+
+This is a much better fit than a generic AI project because the Hydro role is specifically focused on power market analysis, short- and medium-term forecasting, hydropower modelling, trading support, Python, data handling, and stakeholder communication. The ad explicitly mentions daily short-term power price forecasts for NO2 and NO5, interaction with stochastic hydropower modelling such as Prodrisk, portfolio exposure and risk, weather, hydrology, grid, Nordic/German markets, and ML/AI for model/application development.
+
+Project concept
+
+The system answers questions like:
+
+“What is the expected NO2 and NO5 day-ahead price for the next 7 days, what are the main drivers, and what does it imply for hydropower dispatch or trading exposure?”
+
+It should produce:
+
+NO2 price forecast: 67.4 EUR/MWh tomorrow
+NO5 price forecast: 61.8 EUR/MWh tomorrow
+
+Main drivers:
+- Lower wind generation in Germany
+- Colder-than-normal temperature outlook
+- Reservoir levels below seasonal average
+- Stronger continental price signal
+- NO2–NO5 spread widening
+
+Suggested business interpretation:
+- Higher upside risk in NO2
+- Increased value of flexible hydropower production
+- Monitor interconnector flow constraints
+Why this strengthens the application
+
+The job is not mainly about building an app. It is about being credible at the intersection of energy markets, quantitative modelling, and business-facing analysis.
+
+This project would show that you can:
+
+Hydro requirement	Demo project feature
+Short-term power price forecasting	Forecast NO2 and NO5 hourly/daily prices
+Market analysis	Explain weather, hydrology, demand, wind, grid, and continental price drivers
+Python competency	End-to-end Python pipeline with modelling, data engineering, and dashboard
+Quantitative/statistical modelling	Baseline models, ML models, uncertainty intervals
+Hydropower understanding	Reservoir level, inflow, snowmelt, flexible production value
+Trading support	Spread analysis, scenario comparison, price risk dashboard
+Digital solutions and automation	Automated data ingestion, model training, forecast reports
+Stakeholder communication	Executive-style daily market briefing page
+
+Hydro says the Market Intelligence team supports decisions for power production planning, trading on European markets, and energy sourcing, and delivers Nordic power price prognosis up to 5–10 years ahead while managing models and decision-support tools.
+
+MVP version
+
+Build a focused MVP around 7-day ahead NO2 and NO5 price forecasting.
+
+1. Data ingestion pipeline
+
+Use public or mock data sources for:
+
+- Historical NO2 and NO5 day-ahead prices
+- Temperature forecasts
+- Wind generation
+- Precipitation / inflow proxy
+- Reservoir filling level
+- Consumption / load
+- German power price
+- Fuel or carbon price proxy
+- Interconnector flow / congestion proxy
+
+Good public data sources to consider:
+
+- Nord Pool historical prices
+- ENTSO-E Transparency Platform
+- NVE reservoir statistics
+- Open-Meteo weather forecasts
+- Ember / EEX / public market data proxies
+
+You can use partially synthetic data if API access is limited, but be transparent in the README.
+
+2. Forecasting models
+
+Implement several model layers, not just one model.
+
+Baseline 1: Previous day / previous week same hour
+Baseline 2: Seasonal naive model
+Statistical model: SARIMAX or Prophet-style model
+ML model: XGBoost / LightGBM / CatBoost
+Optional: Quantile regression for uncertainty bands
+
+The important part is to show model comparison.
+
+Example output:
+
+Model comparison, NO2:
+- Seasonal naive MAE: 12.8 EUR/MWh
+- SARIMAX MAE: 10.4 EUR/MWh
+- LightGBM MAE: 8.7 EUR/MWh
+
+Selected production model: LightGBM
+Reason: Best validation MAE and strongest performance during high-volatility periods
+3. Driver explanation
+
+Add explainability using feature importance or SHAP.
+
+Example:
+
+Top drivers of tomorrow’s NO2 forecast:
+1. German day-ahead price
+2. Temperature anomaly
+3. Wind generation forecast
+4. Reservoir filling level
+5. NO2 previous-day price
+
+This is highly relevant because the role involves presenting forecasts “alongside key weather and market drivers” to Market Operations and Trading.
+
+4. Scenario engine
+
+Add a simple “what-if” module.
+
+Example scenarios:
+
+Scenario A: Cold, dry, low wind
+Scenario B: Warm, wet, high wind
+Scenario C: German price spike
+Scenario D: Reservoir scarcity
+Scenario E: Interconnector constraint
+
+The dashboard could show:
+
+Base case NO2 forecast: 67 EUR/MWh
+Cold/dry scenario:       82 EUR/MWh
+High wind scenario:      54 EUR/MWh
+German spike scenario:   91 EUR/MWh
+
+This is where the project becomes business-relevant rather than just a Kaggle-style forecast.
+
+5. Hydropower portfolio insight
+
+Create a simplified hydropower dispatch/risk module.
+
+You do not need to replicate Prodrisk. Instead, build a lightweight approximation that shows understanding of the concept.
+
+Example:
+
+Inputs:
+- Reservoir level
+- Expected inflow
+- Forecast price curve
+- Minimum production constraint
+- Maximum production constraint
+- Water value estimate
+
+Output:
+- Recommended production window
+- Opportunity cost of producing now vs later
+- Price exposure under different scenarios
+
+Example business interpretation:
+
+Because the 7-day forward price curve is upward sloping and reservoir levels are below seasonal normal, the model suggests preserving flexible production capacity unless operational constraints require dispatch.
+
+This maps well to Hydro’s stated need to improve the interaction between price forecasts and stochastic hydropower modelling, including Prodrisk.
+
+Suggested app layout
+
+Use Streamlit or Plotly Dash for a quick, impressive demo.
+
+Page 1: Daily Market Brief
+- NO2 / NO5 forecast
+- Forecast confidence interval
+- Key drivers
+- Short written market commentary
+
+Page 2: Forecast Explorer
+- Historical prices
+- Forecast vs actual
+- Model comparison
+- Error metrics
+
+Page 3: Scenario Analysis
+- User-adjustable weather, wind, reservoir, and German price assumptions
+- Scenario price curves
+- NO2–NO5 spread impact
+
+Page 4: Hydropower Portfolio Lens
+- Reservoir status
+- Simple water-value logic
+- Suggested dispatch/risk interpretation
+
+Page 5: Data & Model Monitoring
+- Latest data refresh
+- Missing data checks
+- Forecast error trend
+- Model drift alerts
+Recommended tech stack
+Language:          Python
+Data processing:   pandas, Polars, NumPy
+Modelling:         scikit-learn, LightGBM/XGBoost, statsmodels
+Forecasting:       sktime, Darts, statsforecast, or custom pipelines
+Visualization:     Plotly, Streamlit
+Data storage:      DuckDB or PostgreSQL
+Pipelines:         Prefect, Dagster, or simple cron/GitHub Actions
+Testing:           pytest
+Packaging:         Docker
+Documentation:     README, architecture.md, model_card.md
+
+For this role, I would prioritize analysis quality and domain logic over flashy AI features.

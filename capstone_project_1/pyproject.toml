@@ -1,0 +1,26 @@
+[project]
+name = "nordic-power-forecast"
+version = "0.1.0"
+description = "Nordic Power Market Forecasting & Trading Insight Dashboard (MVP)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pandas>=2.1",
+    "numpy>=1.26",
+    "requests>=2.31",
+    "scikit-learn>=1.4",
+    "lightgbm>=4.3",
+    "statsmodels>=0.14",
+    "shap>=0.45",
+    "plotly>=5.20",
+    "streamlit>=1.33",
+    "pyarrow>=15.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
